@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi Lector</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <section id="library">
+    <header class="top">
+      <h1>📚 Mi biblioteca</h1>
+      <div>
+        <button class="primary" id="addBtn">＋ Añadir PDF</button>
+        <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+      </div>
+    </header>
+    <div id="continueBox"></div>
+    <h2 id="libTitle">Tus libros</h2>
+    <div id="grid"></div>
+  </section>
+
+  <section id="reader" class="hidden">
+    <div class="rbar">
+      <button id="backBtn">← Biblioteca</button>
+      <div class="title" id="rTitle"></div>
+      <button id="fsBtn" title="Pantalla completa (F)">⛶<span class="hide-m"> Pantalla completa</span></button>
+      <button id="invBtn" title="Invertir colores de la página">🌓<span class="hide-m"> Invertir</span></button>
+      <button id="zOut" title="Alejar">−</button>
+      <button id="zIn" title="Acercar">+</button>
+    </div>
+    <div class="rprog"><i id="rBar" style="width:0"></i></div>
+    <div id="pill" title="Mostrar controles"></div>
+    <div id="stage" class="invert"></div>
+    <div class="rfoot">
+      <button id="prev">◀ Anterior</button>
+      <div class="pg"><input id="pgIn" type="number" min="1" inputmode="numeric"><span id="pgTot">/ 0</span></div>
+      <button id="next" class="primary">Siguiente ▶</button>
+    </div>
+  </section>
+
+</div>
+<div id="status" class="hidden"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
